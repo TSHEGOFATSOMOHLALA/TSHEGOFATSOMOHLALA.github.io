@@ -1,0 +1,365 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tshegofatso Mohlala</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: left-aligned editorial column; hero pairs the intro with a working subnet calculator, then ruled project rows. */
+:root {
+  --bg: #fbf1f4;
+  --surface: #ffffff;
+  --fg: #2a1620;
+  --muted: #74545f;
+  --line: #ecd3dc;
+  --accent: #c2185b;
+  --accent-ink: #ffffff;
+  --cable: #7b2d8e;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c0f16; --surface: #2a1621; --fg: #f7e8ee; --muted: #c4a0b0;
+    --line: #4a2a3b; --accent: #ff7eb3; --accent-ink: #1c0f16; --cable: #d9a0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c0f16; --surface: #2a1621; --fg: #f7e8ee; --muted: #c4a0b0;
+  --line: #4a2a3b; --accent: #ff7eb3; --accent-ink: #1c0f16; --cable: #d9a0ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 24px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+.mono { font-family: var(--font-mono); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+nav .brand { font-family: var(--font-display); font-weight: 600; }
+nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-block: 56px 64px; align-items: start; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 700; letter-spacing: -0.02em; margin-block: 12px 20px; }
+.hero h1 span { color: var(--accent); }
+.hero p { max-width: 52ch; color: var(--muted); font-size: 18px; margin: 0 0 14px; }
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cable); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 4px; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); }
+
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; min-width: 0; }
+.calc form { display: flex; gap: 8px; margin-block: 10px 16px; flex-wrap: wrap; }
+.calc input { flex: 1 1 160px; min-width: 0; font: 500 15px var(--font-mono); padding: 10px 12px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; }
+.calc button { font: 500 14px var(--font-body); padding: 10px 16px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; cursor: pointer; }
+.calc dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; font-family: var(--font-mono); font-size: 14px; }
+.calc dt { color: var(--muted); }
+.calc dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.calc .err { color: var(--cable); font-size: 14px; min-height: 1.4em; margin: 0 0 8px; }
+.calc .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+section > h2 { font-size: 1.75rem; margin-bottom: 28px; letter-spacing: -0.01em; }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; padding-block: 24px; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; padding-top: 0; }
+.row h3 { font-size: 1.35rem; }
+.row .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.row p { margin: 0 0 12px; max-width: 64ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.tags li { font: 400 12px var(--font-mono); padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; font-weight: 500; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.skills h3 { font-size: 1rem; margin-bottom: 10px; }
+.skills ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.skills li { padding-block: 3px; }
+
+.edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+.edu h3 { font-size: 1.15rem; margin-block: 6px 6px; }
+.edu p { margin: 0; color: var(--muted); }
+
+footer { padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 40px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { .btn, nav a { transition: opacity .15s, color .15s; } .btn:hover { opacity: .85; } }
+</style>
+
+<div class="wrap">
+  <nav>
+    <span class="brand">Tshegofatso Mohlala</span>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="label status">Pretoria, open to relocating</span>
+      <h1>Networks and backends, <span>built to work.</span></h1>
+      <p>I finished a National Diploma in Computer Networking at the Central University of Technology in November 2026. I write backend services in Python and I understand the network they run on.</p>
+      <p>Looking for a 2027 graduate or apprenticeship role in software development or networking.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="https://github.com/TSHEGOFATSOMOHLALA" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/tshegofatso-mohlala-a54a63237" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="calc">
+      <span class="label">Try it: subnet calculator</span>
+      <form id="calc-form">
+        <input id="cidr" type="text" value="192.168.10.77/26" aria-label="IPv4 address with prefix length" autocomplete="off" spellcheck="false">
+        <button type="submit">Calculate</button>
+      </form>
+      <p class="err" id="calc-err" role="status"></p>
+      <dl>
+        <dt>Network</dt><dd id="r-net"></dd>
+        <dt>Mask</dt><dd id="r-mask"></dd>
+        <dt>First host</dt><dd id="r-first"></dd>
+        <dt>Last host</dt><dd id="r-last"></dd>
+        <dt>Broadcast</dt><dd id="r-bc"></dd>
+        <dt>Usable hosts</dt><dd id="r-hosts"></dd>
+      </dl>
+      <p class="note">Same maths as my subnetcalc project.</p>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="row">
+      <div>
+        <h3>LightsON</h3>
+        <div class="meta mono">2026 · Live</div>
+      </div>
+      <div>
+        <p>A community reporter for load-shedding, water cuts and dead Wi-Fi or data spots, so people nearby can see what is down before they walk or drive there.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Render</li></ul>
+        <div class="links">
+          <a href="https://lightson.onrender.com" target="_blank" rel="noopener">Live site</a>
+          <a href="https://github.com/TSHEGOFATSOMOHLALA/lightson" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div>
+        <h3>TaskFlow</h3>
+        <div class="meta mono">NexMotion internship · Feb–Jul 2026</div>
+      </div>
+      <div>
+        <p>A task management backend I built end to end across six phases: JWT and Firebase authentication, CRUD, Firestore integration, role-based access control, push notifications for task updates, scheduled deadline reminders and automated tests.</p>
+        <ul class="tags"><li>FastAPI</li><li>Firebase</li><li>Firestore</li><li>Flutter</li><li>FCM</li><li>APScheduler</li><li>pytest</li></ul>
+      </div>
+    </article>
+
+    <article class="row">
+      <div>
+        <h3>Revive My Neighbourhood</h3>
+        <div class="meta mono">NexMotion internship · Team project</div>
+      </div>
+      <div>
+        <p>A civic engagement mobile app for a client in Limpopo. I contributed frontend work as part of the team.</p>
+        <ul class="tags"><li>React Native</li><li>Expo</li></ul>
+      </div>
+    </article>
+
+    <article class="row">
+      <div>
+        <h3>subnetcalc</h3>
+        <div class="meta mono">Personal project</div>
+      </div>
+      <div>
+        <p>A subnet calculator for the command line, with a client-side web frontend. Built to make subnetting practice faster for myself and my classmates.</p>
+        <ul class="tags"><li>Python</li><li>CLI</li><li>JavaScript</li></ul>
+        <div class="links"><a href="https://github.com/TSHEGOFATSOMOHLALA" target="_blank" rel="noopener">GitHub profile</a></div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div>
+        <h3>Mangaung Dance Project</h3>
+        <div class="meta mono">Student project</div>
+      </div>
+      <div>
+        <p>Research and documentation of traditional South African dance, including Pantsula, Xhosa and Amapiano, shared through YouTube.</p>
+        <ul class="tags"><li>Research</li><li>Video</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Backend</h3>
+        <ul><li>Python</li><li>FastAPI, Django</li><li>JWT and Firebase Auth</li><li>Firestore</li><li>pytest</li></ul>
+      </div>
+      <div>
+        <h3>Frontend and mobile</h3>
+        <ul><li>JavaScript</li><li>React Native, Expo</li><li>Flutter</li></ul>
+      </div>
+      <div>
+        <h3>Networking</h3>
+        <ul><li>Subnetting and IP addressing</li><li>Wireshark packet analysis</li><li>Dynamic routing</li><li>WAN</li><li>NAT</li><li>Quality of Service (QoS)</li><li>Software-driven networks</li><li>Network automation basics</li><li>Virtualization</li><li>Troubleshooting</li></ul>
+      </div>
+      <div>
+        <h3>Network security</h3>
+        <ul><li>Access control lists</li><li>Stateful and zone-based firewalls</li><li>Cisco ASA</li><li>Site-to-site IPsec and remote-access VPNs</li><li>Security threat mitigation</li><li>Intrusion prevention systems</li><li>Layer 2 attacks</li><li>Cryptography and authentication protocols</li></ul>
+      </div>
+      <div>
+        <h3>Security operations</h3>
+        <ul><li>Security monitoring</li><li>Threat detection</li><li>Incident response</li><li>Network intrusion analysis</li><li>Host-based and endpoint threat analysis</li><li>Malware analysis</li><li>Computer forensics</li><li>Data and event analysis</li><li>Security policy and procedures</li><li>SOC metrics</li></ul>
+      </div>
+      <div>
+        <h3>AI security</h3>
+        <ul><li>AI security threats</li><li>LLM security</li><li>AI threat modelling</li><li>AI forensics</li><li>Prompt security (learning now)</li></ul>
+      </div>
+      <div>
+        <h3>Data</h3>
+        <ul><li>Data collection</li><li>Data validation</li><li>Data analysis</li></ul>
+      </div>
+      <div>
+        <h3>IT support</h3>
+        <ul><li>User support</li><li>IT support</li><li>Information systems</li><li>System and application software</li></ul>
+      </div>
+      <div>
+        <h3>Tools and hosting</h3>
+        <ul><li>Git and GitHub</li><li>Render</li><li>PythonAnywhere</li><li>Arduino</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education and certificates</h2>
+    <div class="edu">
+      <div>
+        <span class="label">Completed November 2026</span>
+        <h3>National Diploma in Computer Networking</h3>
+        <p>Central University of Technology (CUT), NQF level 6.</p>
+      </div>
+      <div>
+        <span class="label">Qualification</span>
+        <h3>Higher Certificate in Information Technology</h3>
+        <p>Central University of Technology (CUT). The foundation for my diploma studies.</p>
+      </div>
+      <div>
+        <span class="label">CUT Fablab</span>
+        <h3>Arduino Fundamentals</h3>
+        <p>Hands-on microcontroller basics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications and learning</h2>
+    <article class="row">
+      <div>
+        <h3>Network Security</h3>
+        <div class="meta mono">Issued May 2026</div>
+      </div>
+      <div>
+        <p>Firewalls, VPNs, intrusion prevention and access control lists on Cisco equipment, including Cisco ASA and zone-based policy firewalls.</p>
+      </div>
+    </article>
+    <article class="row">
+      <div>
+        <h3>CCNA: Enterprise Networking, Security, and Automation</h3>
+        <div class="meta mono">Issued August 2025</div>
+      </div>
+      <div>
+        <p>Dynamic routing, WAN, NAT, QoS, security threat mitigation, virtualization, software-driven networks and the basics of network automation.</p>
+      </div>
+    </article>
+    <article class="row">
+      <div>
+        <h3>CyberOps Associate</h3>
+        <div class="meta mono">Issued July 2025</div>
+      </div>
+      <div>
+        <p>Security monitoring, threat detection, incident response, malware and endpoint analysis, computer forensics and network intrusion analysis.</p>
+      </div>
+    </article>
+    <article class="row">
+      <div>
+        <h3>AI Security learning path</h3>
+        <div class="meta mono">TryHackMe · In progress</div>
+      </div>
+      <div>
+        <p>Hands-on rooms on securing AI systems: AI security threats, LLM security, AI threat modelling and system reconnaissance. I am now working through the prompt security module, covering prompt injection, jailbreaking and prompt defence.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="contact">
+    <h2>Let's talk</h2>
+    <p style="max-width:56ch;margin:0 0 20px;color:var(--muted)">I am based in Pretoria and happy to relocate for the right role. The quickest way to see how I work is my code.</p>
+    <div class="actions" style="margin-top:0">
+      <a class="btn primary" href="mailto:tshegofatsomohlala99@gmail.com">tshegofatsomohlala99@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/tshegofatso-mohlala-a54a63237" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/TSHEGOFATSOMOHLALA" target="_blank" rel="noopener">github.com/TSHEGOFATSOMOHLALA</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Tshegofatso Mohlala · Pretoria, South Africa</span>
+    <span class="mono">&copy; 2026</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toIp(n) { return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join("."); }
+  function calc(text) {
+    var m = text.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+    if (!m) return { error: "Enter an address like 192.168.10.77/26" };
+    var o = m.slice(1, 5).map(Number), p = Number(m[5]);
+    if (o.some(function (x) { return x > 255; })) return { error: "Each part of the address must be 0 to 255" };
+    if (p > 32) return { error: "Prefix length must be 0 to 32" };
+    var ip = ((o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3]) >>> 0;
+    var mask = p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+    var net = (ip & mask) >>> 0;
+    var bc = (net | (~mask >>> 0)) >>> 0;
+    var small = p >= 31;
+    var hosts = p === 32 ? 1 : p === 31 ? 2 : Math.pow(2, 32 - p) - 2;
+    return {
+      net: toIp(net) + "/" + p, mask: toIp(mask),
+      first: toIp(small ? net : net + 1), last: toIp(small ? bc : bc - 1),
+      bc: toIp(bc), hosts: hosts.toLocaleString("en-ZA")
+    };
+  }
+  function render() {
+    var r = calc($("cidr").value);
+    $("calc-err").textContent = r.error || "";
+    if (r.error) return;
+    $("r-net").textContent = r.net; $("r-mask").textContent = r.mask;
+    $("r-first").textContent = r.first; $("r-last").textContent = r.last;
+    $("r-bc").textContent = r.bc; $("r-hosts").textContent = r.hosts;
+  }
+  $("calc-form").addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  $("cidr").addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body></html>
